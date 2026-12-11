@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062911-DF5C-MinimumEntanglementForCompleteGraphColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the complete-graph coloring game described below, determine the least entanglement needed to attain its quantum value for every choice of parameters in the stated range. Write $\\omega_q(n,m,p)=\\sup_S W_p(S)$, where $W_p(S)$ is the winning probability of a finite-dimensional pure quantum strategy $S$. For a normalized pure state with squared Schmidt coefficients $(q_i)_i$, measure entanglement in ebits by $E(S)=-\\sum_i q_i\\log_2 q_i$, with $0\\log_2 0=0$.\n\nBolduc and Jennings ask whether their strategy's $\\log_2 m$ ebits can be reduced while preserving the optimal winning probability. The target is the equality\n$$\n\\min\\{E(S): W_p(S)=\\omega_q(n,m,p)\\}\n=\\log_2\\!\\left(\\frac{m}{\\gcd(n,m)}\\right).\n$$\nGive a strategy attaining both the quantum value and the specified entropy, and a matching entropy lower bound for every strategy attaining the quantum value. In particular, the original strategy uses the least possible entanglement exactly when $\\gcd(n,m)=1$.",
+          "title": "Minimum entanglement for optimal quantum play in complete-graph coloring",
+          "value": "An exact and attained pure state entanglement cost for optimal play, measuring when the entanglement used in the original construction can be reduced."
+        },
+        "zh": {
+          "statement": "对下述完全图着色博弈，确定给定范围内每组参数达到量子最优值所需的最小纠缠量。记 $\\omega_q(n,m,p)=\\sup_S W_p(S)$，其中 $W_p(S)$ 为有限维纯量子策略 $S$ 的获胜概率。归一化纯态的 Schmidt 系数平方为 $(q_i)_i$ 时，以 ebit 为单位的纠缠量为 $E(S)=-\\sum_i q_i\\log_2 q_i$，约定 $0\\log_2 0=0$。\n\nBolduc 和 Jennings 询问，能否用比他们的策略所用的 $\\log_2 m$ ebits 更少的纠缠达到同样的最优获胜概率。目标等式为\n$$\n\\min\\{E(S): W_p(S)=\\omega_q(n,m,p)\\}\n=\\log_2\\!\\left(\\frac{m}{\\gcd(n,m)}\\right).\n$$\n要给出同时达到量子最优值和所述纠缠熵的策略，并对每个达到量子最优值的策略证明相同的纠缠熵下界。 因而原策略使用的纠缠量恰在 $\\gcd(n,m)=1$ 时为最小值。",
+          "title": "完全图着色博弈达到量子最优值所需的最小纠缠",
+          "value": "给出达到量子最优胜率所需的精确且可达的纯态纠缠量，并判定何时可以减少原构造使用的纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Will Bolduc",
+          "Michael Jennings"
+        ],
+        "locator": "Section Five, subsection One, second paragraph, printed page twenty-eight.",
+        "path": "README.md",
+        "prior_credit": "Will Bolduc and Michael Jennings posed the resource question and gave the maximally entangled strategy. Their construction and quantum optimality theorem give an attained benchmark throughout the stated regime. This submission gives the resource question an exact-value formulation using pure state entanglement entropy.",
+        "revision": "2bf3ecb5192888d9e0af39921c4e9b0a08dde211",
+        "sha256": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39"
+      },
+      "state": "preparing",
+      "target_digest": "aca34971b8c7ea503ce2de99becf03698bb55bf7db6a223098f9d3ec29768d30"
+    }
+  }
 }
