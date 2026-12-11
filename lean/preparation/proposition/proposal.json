@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m$ be natural numbers with $2\\le m<n$. Let $p$ be real with $0<p<1$ and\n$$\n\\frac{2n-m}{(m+2)n-2m}\\le p.\n$$\nThis is the nontrivial parameter range where the authors prove their displayed strategy optimal over all finite-dimensional quantum strategies, including the threshold itself.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (n m : ℕ) (p : ℝ),\n    2 ≤ m → m < n → 0 < p → p < 1 →\n    (2 * (n : ℝ) - (m : ℝ)) / (((m : ℝ) + 2) * (n : ℝ) - 2 * (m : ℝ)) ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Alice and Bob receive an ordered pair $(x,y)\\in [n]^2$ where $[r]=\\{0,\\ldots,r-1\\}$. The referee assigns probability $p/n$ to each diagonal pair and $(1-p)/(n(n-1))$ to each off-diagonal pair.",
+      "id": "ordered-referee",
+      "lean_fragment": "Finset.univ.sum fun x : Fin n =>\n        Finset.univ.sum fun y : Fin n =>\n          let equalOutput := agreement d weights alice bob x y\n          if x = y then\n            p / (n : ℝ) * equalOutput\n          else\n            (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * (1 - equalOutput)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure strategy uses a normalized bipartite pure state in arbitrary finite-dimensional complex local Hilbert spaces, and they do not communicate after receiving their inputs. Each player uses a complete projective measurement with outcomes in $[m]$, selected according to that player's own input. Zero projectors are allowed.",
+      "id": "finite-pure-strategy",
+      "lean_fragment": "let isMeasurement := fun (d : ℕ) (measurement : Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n      (Finset.univ.sum measurement = (1 : Matrix (Fin d) (Fin d) ℂ)) ∧\n      (∀ a : Fin m,\n        Matrix.conjTranspose (measurement a) = measurement a ∧\n        measurement a * measurement a = measurement a) ∧\n      (∀ a b : Fin m, a ≠ b → measurement a * measurement b = 0)\n    let admissible := fun (d : ℕ) (weights : Fin d → ℝ)\n        (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n      0 < d ∧\n      (∀ i : Fin d, 0 ≤ weights i) ∧ Finset.univ.sum weights = 1 ∧\n      (∀ x : Fin n, isMeasurement d (alice x)) ∧\n      (∀ y : Fin n, isMeasurement d (bob y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The probability of outputs $a,b$ on input $x,y$ is $\\langle\\psi|(A_x^a\\otimes B_y^b)|\\psi\\rangle$. They win exactly when $(x=y)\\iff(a=b)$.",
+      "id": "born-and-winning-predicate",
+      "lean_fragment": "Finset.univ.sum fun a : Fin m =>\n        Finset.univ.sum fun i : Fin d =>\n          Finset.univ.sum fun j : Fin d =>\n            Real.sqrt (weights i) * Real.sqrt (weights j) *\n              ((alice x a i j) * (bob y a i j)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\omega_q(n,m,p)=\\sup_S W_p(S)$, where $W_p(S)$ is the winning probability of a finite-dimensional pure quantum strategy $S$.",
+      "id": "global-quantum-value",
+      "lean_fragment": "let attainableValues : Set ℝ :=\n      { value | ∃ (d : ℕ) (weights : Fin d → ℝ)\n          (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ),\n        admissible d weights alice bob ∧ winningProbability d weights alice bob = value }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a normalized pure state with squared Schmidt coefficients $(q_i)_i$, measure entanglement in ebits by $E(S)=-\\sum_i q_i\\log_2 q_i$, with $0\\log_2 0=0$.",
+      "id": "entropy-convention",
+      "lean_fragment": "let entropy := fun (d : ℕ) (weights : Fin d → ℝ) =>\n      -(Finset.univ.sum fun i : Fin d => weights i * Real.log (weights i)) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bolduc and Jennings ask whether their strategy's $\\log_2 m$ ebits can be reduced while preserving the optimal winning probability. The target is the equality\n$$\n\\min\\{E(S): W_p(S)=\\omega_q(n,m,p)\\}\n=\\log_2\\!\\left(\\frac{m}{\\gcd(n,m)}\\right).\n$$\nGive a strategy attaining both the quantum value and the specified entropy, and a matching entropy lower bound for every strategy attaining the quantum value. In particular, the original strategy uses the least possible entanglement exactly when $\\gcd(n,m)=1$.",
+      "id": "attained-minimum-and-credit",
+      "lean_fragment": "let optimalEntanglements : Set ℝ :=\n      { amount | ∃ (d : ℕ) (weights : Fin d → ℝ)\n          (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ),\n        admissible d weights alice bob ∧\n        winningProbability d weights alice bob = sSup attainableValues ∧\n        entropy d weights = amount }\n    IsLeast optimalEntanglements (Real.log ((m / Nat.gcd n m : ℕ) : ℝ) / Real.log 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2bf3ecb5192888d9e0af39921c4e9b0a08dde211",
+  "reading": {
+    "en": {
+      "contribution": "This registration asks for an attained minimum over finite dimensional pure quantum strategies throughout the regime of established optimality. The proposed minimum is the base two logarithm of the number of colors divided by the greatest common divisor of the input count and the color count.",
+      "credit": "Will Bolduc and Michael Jennings posed the question and gave the Bell state strategy and its optimality proof in the stated regime. The exact resource formula is the candidate answer in this registration.",
+      "motivation": "The authors ask how much entanglement is needed to reproduce the optimal winning probability of their complete graph coloring strategy.",
+      "statement": "For the complete-graph coloring game described below, determine the least entanglement needed to attain its quantum value for every choice of parameters in the stated range. Write $\\omega_q(n,m,p)=\\sup_S W_p(S)$, where $W_p(S)$ is the winning probability of a finite-dimensional pure quantum strategy $S$. For a normalized pure state with squared Schmidt coefficients $(q_i)_i$, measure entanglement in ebits by $E(S)=-\\sum_i q_i\\log_2 q_i$, with $0\\log_2 0=0$.\n\nBolduc and Jennings ask whether their strategy's $\\log_2 m$ ebits can be reduced while preserving the optimal winning probability. The target is the equality\n$$\n\\min\\{E(S): W_p(S)=\\omega_q(n,m,p)\\}\n=\\log_2\\!\\left(\\frac{m}{\\gcd(n,m)}\\right).\n$$\nGive a strategy attaining both the quantum value and the specified entropy, and a matching entropy lower bound for every strategy attaining the quantum value. In particular, the original strategy uses the least possible entanglement exactly when $\\gcd(n,m)=1$.",
+      "title": "Minimum entanglement for optimal quantum play in complete-graph coloring"
+    },
+    "zh": {
+      "contribution": "本题要求在作者已证明其策略最优的范围内，给出有限维纯策略的可达最小纠缠熵。候选值是颜色数除以输入数与颜色数的最大公因数所得商的以二为底的对数。",
+      "credit": "此问题由 Will Bolduc 和 Michael Jennings 提出。他们构造了贝尔态策略，并证明了该策略在所述范围内的最优性。精确的资源公式是本站登记的候选答案。",
+      "motivation": "作者询问在完全图着色博弈中保持最优获胜概率所需的纠缠量，以及能否减少其策略使用的纠缠。",
+      "statement": "对下述完全图着色博弈，确定给定范围内每组参数达到量子最优值所需的最小纠缠量。记 $\\omega_q(n,m,p)=\\sup_S W_p(S)$，其中 $W_p(S)$ 为有限维纯量子策略 $S$ 的获胜概率。归一化纯态的 Schmidt 系数平方为 $(q_i)_i$ 时，以 ebit 为单位的纠缠量为 $E(S)=-\\sum_i q_i\\log_2 q_i$，约定 $0\\log_2 0=0$。\n\nBolduc 和 Jennings 询问，能否用比他们的策略所用的 $\\log_2 m$ ebits 更少的纠缠达到同样的最优获胜概率。目标等式为\n$$\n\\min\\{E(S): W_p(S)=\\omega_q(n,m,p)\\}\n=\\log_2\\!\\left(\\frac{m}{\\gcd(n,m)}\\right).\n$$\n要给出同时达到量子最优值和所述纠缠熵的策略，并对每个达到量子最优值的策略证明相同的纠缠熵下界。 因而原策略使用的纠缠量恰在 $\\gcd(n,m)=1$ 时为最小值。",
+      "title": "完全图着色博弈达到量子最优值所需的最小纠缠"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062911-DF5C-MinimumEntanglementForCompleteGraphColoring",
+  "review_scope": {
+    "boundary_cases": "Equality at the sufficient bound is included. Degenerate endpoint weights are excluded. Zero Schmidt weights and zero projectors are allowed, and the relatively prime and divisibility cases are covered.",
+    "correspondence": {
+      "conclusion": "The base two logarithm of the color count divided by the greatest common divisor of the sizes is an attained lower bound on the entanglement entropies of all pure strategies reaching the quantum value.",
+      "correspondence": "The Lean sets separate all attainable success probabilities from the entropies of strategies attaining their supremum. The least element relation expresses both existence of a strategy at the proposed cost and the lower bound for all optimal pure strategies.",
+      "definitions": "Section 1.2 supplies the weighted ordered inputs and winning predicate. Section 4 supplies the pure-state local projective model. The Lean formalization writes the Born expectations and reduced-state entropy in Schmidt coordinates.",
+      "hypotheses": "The number of colors is at least two and strictly smaller than the number of inputs. The real diagonal weight is strictly between zero and one and at least the sufficient quantum-optimality bound of Theorem 4.4.5.",
+      "reviewer": "site-review-gmboYALAIKrbczehhDG0qgjCIjtHN10PAiP3JfYnJVg",
+      "scope": "The target covers the entire stated sufficient regime, including equality, and treats entanglement as pure-state reduced entropy. The exact synchronization threshold, low-diagonal optimizers, and restriction to real orthogonal transformations are separate questions in Section 5.1.",
+      "source_statement": "Section 5.1, second paragraph, independently asks if the optimal quantum success probability can be achieved using less entanglement than the Bell-state strategy uses. The frozen exact minimum answers that question in the regime where the paper proves the Bell strategy is optimal."
+    },
+    "dependencies": "The game specification, mixed-strategy reduction, Bell-state construction and quantum benchmark come from Sections 1.2, 2.2, 4.1 and 4.4 of the fixed preprint. The Lean proposition imports Mathlib. The source review concerns correspondence of the target and source.",
+    "domains": "Natural numbers count inputs, colors, and local dimension. The referee weight and all Schmidt weights are real. Each player uses complex projective matrices indexed by their own input and by the shared alphabet of colors.",
+    "nonvacuity": "The sufficient bound is strictly below one and above zero for all allowed sizes. Deterministic play supplies an admissible strategy, and the paper’s Bell strategy attains the supremum throughout the declared regime.",
+    "preparer": "site-publication-2bf3ecb5192888d9e0af39921c4e9b0a08dde211",
+    "reviewer": "site-review-gmboYALAIKrbczehhDG0qgjCIjtHN10PAiP3JfYnJVg",
+    "source_sha256": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39",
+    "target_digest": "aca34971b8c7ea503ce2de99becf03698bb55bf7db6a223098f9d3ec29768d30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Will Bolduc",
+      "Michael Jennings"
+    ],
+    "locator": "Section Five, subsection One, second paragraph, printed page twenty-eight.",
+    "path": "README.md",
+    "prior_credit": "Will Bolduc and Michael Jennings posed the resource question and gave the maximally entangled strategy. Their construction and quantum optimality theorem give an attained benchmark throughout the stated regime. This submission gives the resource question an exact-value formulation using pure state entanglement entropy.",
+    "revision": "2bf3ecb5192888d9e0af39921c4e9b0a08dde211",
+    "sha256": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39"
+  },
+  "source_digest": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39",
+  "sources": {
+    "README.md": {
+      "sha256": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (p : ℝ),\n    2 ≤ m → m < n → 0 < p → p < 1 →\n    (2 * (n : ℝ) - (m : ℝ)) / (((m : ℝ) + 2) * (n : ℝ) - 2 * (m : ℝ)) ≤ p →\n    let isMeasurement := fun (d : ℕ) (measurement : Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n      (Finset.univ.sum measurement = (1 : Matrix (Fin d) (Fin d) ℂ)) ∧\n      (∀ a : Fin m,\n        Matrix.conjTranspose (measurement a) = measurement a ∧\n        measurement a * measurement a = measurement a) ∧\n      (∀ a b : Fin m, a ≠ b → measurement a * measurement b = 0)\n    let admissible := fun (d : ℕ) (weights : Fin d → ℝ)\n        (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n      0 < d ∧\n      (∀ i : Fin d, 0 ≤ weights i) ∧ Finset.univ.sum weights = 1 ∧\n      (∀ x : Fin n, isMeasurement d (alice x)) ∧\n      (∀ y : Fin n, isMeasurement d (bob y))\n    let agreement := fun (d : ℕ) (weights : Fin d → ℝ)\n        (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ) (x y : Fin n) =>\n      Finset.univ.sum fun a : Fin m =>\n        Finset.univ.sum fun i : Fin d =>\n          Finset.univ.sum fun j : Fin d =>\n            Real.sqrt (weights i) * Real.sqrt (weights j) *\n              ((alice x a i j) * (bob y a i j)).re\n    let winningProbability := fun (d : ℕ) (weights : Fin d → ℝ)\n        (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ) =>\n      Finset.univ.sum fun x : Fin n =>\n        Finset.univ.sum fun y : Fin n =>\n          let equalOutput := agreement d weights alice bob x y\n          if x = y then\n            p / (n : ℝ) * equalOutput\n          else\n            (1 - p) / ((n : ℝ) * ((n : ℝ) - 1)) * (1 - equalOutput)\n    let entropy := fun (d : ℕ) (weights : Fin d → ℝ) =>\n      -(Finset.univ.sum fun i : Fin d => weights i * Real.log (weights i)) / Real.log 2\n    let attainableValues : Set ℝ :=\n      { value | ∃ (d : ℕ) (weights : Fin d → ℝ)\n          (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ),\n        admissible d weights alice bob ∧ winningProbability d weights alice bob = value }\n    let optimalEntanglements : Set ℝ :=\n      { amount | ∃ (d : ℕ) (weights : Fin d → ℝ)\n          (alice bob : Fin n → Fin m → Matrix (Fin d) (Fin d) ℂ),\n        admissible d weights alice bob ∧\n        winningProbability d weights alice bob = sSup attainableValues ∧\n        entropy d weights = amount }\n    IsLeast optimalEntanglements (Real.log ((m / Nat.gcd n m : ℕ) : ℝ) / Real.log 2)\n",
+    "state": "preparing",
+    "target_digest": "aca34971b8c7ea503ce2de99becf03698bb55bf7db6a223098f9d3ec29768d30"
+  },
+  "target_id": "proposition"
+}
