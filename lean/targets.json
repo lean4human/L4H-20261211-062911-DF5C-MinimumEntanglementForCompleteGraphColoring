@@ -24,6 +24,30 @@
           "value": "给出达到量子最优胜率所需的精确且可达的纯态纠缠量，并判定何时可以减少原构造使用的纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality at the sufficient bound is included. Degenerate endpoint weights are excluded. Zero Schmidt weights and zero projectors are allowed, and the relatively prime and divisibility cases are covered.",
+        "correspondence": {
+          "conclusion": "The base two logarithm of the color count divided by the greatest common divisor of the sizes is an attained lower bound on the entanglement entropies of all pure strategies reaching the quantum value.",
+          "correspondence": "The Lean sets separate all attainable success probabilities from the entropies of strategies attaining their supremum. The least element relation expresses both existence of a strategy at the proposed cost and the lower bound for all optimal pure strategies.",
+          "definitions": "Section 1.2 supplies the weighted ordered inputs and winning predicate. Section 4 supplies the pure-state local projective model. The Lean formalization writes the Born expectations and reduced-state entropy in Schmidt coordinates.",
+          "hypotheses": "The number of colors is at least two and strictly smaller than the number of inputs. The real diagonal weight is strictly between zero and one and at least the sufficient quantum-optimality bound of Theorem 4.4.5.",
+          "reviewer": "site-review-gmboYALAIKrbczehhDG0qgjCIjtHN10PAiP3JfYnJVg",
+          "scope": "The target covers the entire stated sufficient regime, including equality, and treats entanglement as pure-state reduced entropy. The exact synchronization threshold, low-diagonal optimizers, and restriction to real orthogonal transformations are separate questions in Section 5.1.",
+          "source_statement": "Section 5.1, second paragraph, independently asks if the optimal quantum success probability can be achieved using less entanglement than the Bell-state strategy uses. The frozen exact minimum answers that question in the regime where the paper proves the Bell strategy is optimal."
+        },
+        "dependencies": "The game specification, mixed-strategy reduction, Bell-state construction and quantum benchmark come from Sections 1.2, 2.2, 4.1 and 4.4 of the fixed preprint. The Lean proposition imports Mathlib. The source review concerns correspondence of the target and source.",
+        "domains": "Natural numbers count inputs, colors, and local dimension. The referee weight and all Schmidt weights are real. Each player uses complex projective matrices indexed by their own input and by the shared alphabet of colors.",
+        "evidence": {
+          "audit_sha256": "73da41b600f7f9d5405d8be1a3b79d1d54a21752fe8137c8b3db7f8e459c8b69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b58645e51e6f38881e5718f695a6d3904c4ac5c11efe704895b1bed76de4c32"
+        },
+        "nonvacuity": "The sufficient bound is strictly below one and above zero for all allowed sizes. Deterministic play supplies an admissible strategy, and the paper’s Bell strategy attains the supremum throughout the declared regime.",
+        "preparer": "site-publication-2bf3ecb5192888d9e0af39921c4e9b0a08dde211",
+        "reviewer": "site-review-gmboYALAIKrbczehhDG0qgjCIjtHN10PAiP3JfYnJVg",
+        "source_sha256": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39",
+        "target_digest": "aca34971b8c7ea503ce2de99becf03698bb55bf7db6a223098f9d3ec29768d30"
+      },
       "source": {
         "authors": [
           "Will Bolduc",
@@ -35,7 +59,7 @@
         "revision": "2bf3ecb5192888d9e0af39921c4e9b0a08dde211",
         "sha256": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aca34971b8c7ea503ce2de99becf03698bb55bf7db6a223098f9d3ec29768d30"
     }
   }
