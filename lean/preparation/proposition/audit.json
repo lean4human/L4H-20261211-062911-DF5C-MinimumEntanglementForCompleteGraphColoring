@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sufficient bound is weak at equality. Both degenerate endpoint games and the trivial color-count cases are excluded by the source model.",
+      "clause": "parameter-domain",
+      "conclusion": "Every triple satisfying these conditions carries the same obligation to identify the attained minimum entanglement.",
+      "definitions": "The diagonal weight is the total probability of equal inputs. The comparison bound is the rational expression of those size parameters from Theorem 4.4.5.",
+      "dependencies": "Section 1.2 fixes the nontrivial domain and Theorems 4.4.5 and 4.4.6 justify the comparison regime.",
+      "hypotheses": "The size and open unit interval restrictions come from Section 1.2. The remaining hypothesis is the sufficient optimality bound from Theorem 4.4.5.",
+      "nonvacuity": "The denominator equals the numerator plus the number of colors times one less than the number of inputs. Both summands are positive, so the threshold lies strictly inside the unit interval.",
+      "quantifiers": "The target covers every natural input and color count and every real weight in the stated regime.",
+      "scope_and_credit": "Bolduc and Jennings supply a sufficient bound for their own strategy. The first paragraph of Section 5.1 asks separately for an exact synchronization threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conditional weights remain well-defined at the sufficient optimality threshold and the problem uses neither zero nor unit total diagonal weight.",
+      "clause": "ordered-referee",
+      "conclusion": "The diagonal total weight is the given parameter and the off-diagonal total is its complement.",
+      "definitions": "The finite ordinal types encode the zero-based alphabets. The two products multiply the individual input weights by conditional success.",
+      "dependencies": "Section 1.2 defines the input distribution and Section 2.1 gives the success objective in terms of agreement probabilities.",
+      "hypotheses": "The range includes at least three inputs, giving positive denominators for the diagonal and off-diagonal weights.",
+      "nonvacuity": "There are as many diagonal pairs as inputs, and multiplying that count by one fewer input gives the count of off-diagonal pairs.",
+      "quantifiers": "The two finite sums run over every ordered input pair, including both orientations of each unequal pair.",
+      "scope_and_credit": "This is the weighted complete-graph game of Bolduc and Jennings and keeps the equal-input test as part of the same game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients and zero projectors are allowed. Unequal local dimensions are handled by padding the smaller space and extending one outcome projection by the identity on the complement.",
+      "clause": "finite-pure-strategy",
+      "conclusion": "Independent input indices implement locality. A shared pure state and these matrices capture all strategies in the stated model.",
+      "definitions": "Completeness, self-adjointness, idempotence and pairwise orthogonality express a projective measurement. The weights are the squared Schmidt coefficients.",
+      "dependencies": "Section Four and the beginning of Section 4.4 give the finite dimensional pure-state projective model. The Schmidt decomposition supplies the change of coordinates.",
+      "hypotheses": "The normalized vector has nonnegative squared Schmidt coefficients summing to one, and both players are required to use one admissible measurement for each input.",
+      "nonvacuity": "In dimension one the weights can be concentrated on the single coordinate and one outcome can have the identity projector for every input.",
+      "quantifiers": "The admissibility predicates range over every positive finite dimension and every pair of input-indexed local measurement families.",
+      "scope_and_credit": "The source compares against the entire finite dimensional strategy class in its regime. The target quantifies over all local measurement families, including those without synchronization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero outcomes contribute nothing and zero Schmidt coefficients give zero in each summand they meet.",
+      "clause": "born-and-winning-predicate",
+      "conclusion": "The matching-color aggregate gives diagonal success directly, and the winningProbability branches use its complement off the diagonal.",
+      "definitions": "In Schmidt bases the state coefficients are real square roots. The tensor product contributes the product of the two indicated matrix entries before the real part is taken.",
+      "dependencies": "Section 1.2 gives the equivalence defining a win, and Section 4.4 expands the agreement probability as the sum of tensor-product expectations.",
+      "hypotheses": "The tensor product of local projectors is self-adjoint. Its Born expectation is real, so taking the real part preserves the conditional probability.",
+      "nonvacuity": "A strategy with a fixed common output has agreement one at every input, so it wins on the diagonal with total probability equal to the weight parameter.",
+      "quantifiers": "The local measurements determine each conditional probability for all ordered inputs. The color sum counts all equal outcome pairs.",
+      "scope_and_credit": "The probability and predicate come from the authors. The entrywise sum in the target is their finite-dimensional expression in Schmidt coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input-independent shared randomness averages branch winning probabilities and leaves the supremum unchanged. The entropy minimization is defined for pure states.",
+      "clause": "global-quantum-value",
+      "conclusion": "Equality with the real supremum selects exactly the strategies attaining the global quantum value.",
+      "definitions": "The Lean set attainableValues is the set of pure-strategy success probabilities and its real supremum is used by the optimal-strategy test.",
+      "dependencies": "The definition of game value appears in Section 1.1. Section 2.2 explains the mixing argument, and Theorem 4.4.5 supplies attainment.",
+      "hypotheses": "The probability bounds follow from the complete projective measurements, normalization, and the diagonal and off-diagonal referee weights.",
+      "nonvacuity": "Fixed deterministic play makes the set nonempty, its probabilities are bounded by one, and the paper provides an attained optimum throughout the regime.",
+      "quantifiers": "The set contains one success probability for every admissible strategy over all finite dimensions and all allowed local measurement families.",
+      "scope_and_credit": "Bolduc and Jennings established the benchmark quantum value in this region. The resource question measures what is required to attain that benchmark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight contributes zero to the product in Lean and agrees with the explicit convention in both public languages.",
+      "clause": "entropy-convention",
+      "conclusion": "The resulting real number measures the pure-state entanglement in ebits and is the quantity compared across optimal strategies.",
+      "definitions": "The squared Schmidt coefficients are the eigenvalues of the reduced state. The formula converts the natural logarithm to base two.",
+      "dependencies": "The Bell state in Section 4.1 and its stated ebit amount in Section 5.1 ground the entropy choice for the pure-state model.",
+      "hypotheses": "Nonnegative weights sum to one. They come from the shared normalized pure state and are independent of the choice of Schmidt basis.",
+      "nonvacuity": "The one-entry spectrum has zero entropy. The uniform spectrum on the original Bell-state dimension gives the corresponding base-two logarithm.",
+      "quantifiers": "For every admissible pure strategy, the entropy sum runs over every coordinate of its squared Schmidt spectrum.",
+      "scope_and_credit": "The authors specify the entanglement of their own construction. The target uses the standard reduced-state entropy to formulate the resource question for arbitrary pure strategies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the sizes are relatively prime the amount equals the original Bell-state entropy. When the color count divides the input count, the candidate is zero.",
+      "clause": "attained-minimum-and-credit",
+      "conclusion": "The direction is the exact attained minimum: the specified entropy is a lower bound on every optimal strategy and is the entropy of some optimal strategy.",
+      "definitions": "IsLeast combines membership in the set with a lower bound for every member. The positive greatest common divisor divides the color count exactly before the real cast.",
+      "dependencies": "Section 5.1 poses the resource question. Section 4.1 and Theorem 4.4.5 give the optimal benchmark, and the exact quotient formula is the proposed answer tested by this registration.",
+      "hypotheses": "Strategies enter the set only when they attain the global quantum value. The comparison with the authors’ Bell strategy applies on the stated optimality regime.",
+      "nonvacuity": "The paper supplies an optimal pure strategy so the entropy set is nonempty. The target additionally demands a witness at the displayed amount, through the membership part of IsLeast.",
+      "quantifiers": "For each allowed parameter triple the lower bound concerns every optimal admissible pure strategy and one optimal strategy must attain the candidate entropy.",
+      "scope_and_credit": "The second paragraph of Section 5.1 independently poses the resource comparison. The present formulation gives an exact-valued answer candidate. The proved classical value addresses the first paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b58645e51e6f38881e5718f695a6d3904c4ac5c11efe704895b1bed76de4c32",
+  "repository": "lean4human/L4H-20261211-062911-DF5C-MinimumEntanglementForCompleteGraphColoring",
+  "reviewer_operation": "site-review-gmboYALAIKrbczehhDG0qgjCIjtHN10PAiP3JfYnJVg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second paragraph of Section 5.1 independently asks for the least entanglement relative to the authors’ optimal quantum strategy. The reviewed text and Lean cover the full ordered-input game, its finite-dimensional pure-strategy model, the sufficient optimality regime including the threshold, the pure-state entropy convention, and both obligations of an attained exact minimum. The two surrounding paragraphs separately address low-weight and real-orthogonal strategies.",
+  "source_digest": "e17137581e2dc940a7d89eccf3d42b213898309e164cc9d72142b551e334ca39",
+  "target_id": "proposition"
+}
